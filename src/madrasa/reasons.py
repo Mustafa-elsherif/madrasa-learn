@@ -30,8 +30,10 @@ SPOKEN = (
 )
 
 
-def words(name: str, value: float) -> str:
+def words(name: str, value: float, day: float) -> str:
     if name == "days_since_active":
+        if value > day:
+            return "no activity since the course started"
         return f"no activity for {value:.0f} days"
     if name == "assessments_missed":
         return f"{value:.0f} assessment{'s' if value != 1 else ''} not handed in"
@@ -78,5 +80,6 @@ def explain(model, x: np.ndarray, typical: np.ndarray, top: int = 2) -> list[lis
     out = []
     for i in range(len(x)):
         order = [j for j in np.argsort(-effects[i]) if effects[i, j] > 0.01][:top]
-        out.append([words(SPOKEN[j], x[i, NAMES.index(SPOKEN[j])]) for j in order])
+        day = x[i, NAMES.index("day")]
+        out.append([words(SPOKEN[j], x[i, NAMES.index(SPOKEN[j])], day) for j in order])
     return out
