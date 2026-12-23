@@ -2,7 +2,7 @@
 
 **What it does.** For a student still enrolled on day 14, 28, 56, 84, 112, 140, 168 or 196 of an Open University module, estimates the chance that they will fail or withdraw, and names the facts that raise it most.
 
-**Models.** The dashboard uses the average of two models. (1) Histogram gradient-boosted trees (400 trees of up to 31 leaves), calibrated by isotonic regression on out-of-fold predictions. (2) A one-layer GRU with 64 units that reads 13 weekly facts plus 11 fixed ones, trained for 11 passes, averaged over three seeds. The command line ships the calibrated trees alone, as JSON, so it needs no torch.
+**Models.** The dashboard uses the average of two models. (1) Histogram gradient-boosted trees (400 trees of up to 31 leaves), calibrated by isotonic regression on out-of-fold predictions. (2) A one-layer GRU with 64 units that reads 13 facts a week plus 12 fixed ones, trained for 11 passes, averaged over three seeds. The command line ships the calibrated trees alone, as JSON, so it needs no torch.
 
 **Inputs.** The day; module and term; registration date, earlier attempts, credits being studied and highest prior education; clicks so far, in the last 7 and 14 days, by kind of material and before the start; active days and days since last active; click trend and percentile in the module; assessments due, handed in and missing, mean and last score, and lateness. Never gender, disability, age, region or area deprivation.
 
