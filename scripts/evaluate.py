@@ -15,6 +15,7 @@ import numpy as np
 from madrasa import data, metrics, model
 from madrasa import features as f
 from madrasa import sequences as sq
+from madrasa import trees as tree_file
 
 ROOT = Path(__file__).resolve().parent.parent
 RANKINGS = ("Days since last active",)
@@ -194,6 +195,8 @@ def main() -> dict:
     region = xa.shape[1] - 1
     with_demographics = model.trees(categorical=(model.MODULE, region)).fit(xa[dev], y[dev])
 
+    shipped_trees = tree_file.export(trees, f.NAMES)
+    tree_file.save(shipped_trees, ROOT / "src" / "madrasa" / "model.json")
     t = table.where(test)
     p_trees = trees.predict(x[test])
     scores = {
