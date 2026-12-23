@@ -64,6 +64,9 @@ enrolled AS (
     CROSS JOIN days d
     WHERE (r.date_unregistration IS NULL OR r.date_unregistration > d.day)
       AND d.day < c.module_presentation_length
+      AND (?::VARCHAR IS NULL OR i.code_module = ?::VARCHAR)
+      AND (?::VARCHAR IS NULL OR i.code_presentation = ?::VARCHAR)
+      AND (?::DOUBLE IS NULL OR i.id_student = ?::DOUBLE)
 ),
 clicks AS (
     SELECT e.code_module, e.code_presentation, e.id_student, e.day,
@@ -157,8 +160,18 @@ def number(values) -> np.ndarray:
     return np.array([np.nan if v is None else float(v) for v in values])
 
 
-def build(db: duckdb.DuckDBPyConnection, checkpoints=CHECKPOINTS) -> Table:
-    rows = db.execute(_query(), [list(checkpoints)]).fetchall()
+def build(
+    db: duckdb.DuckDBPyConnection,
+    checkpoints=CHECKPOINTS,
+    module: str | None = None,
+    presentation: str | None = None,
+    student: int | None = None,
+) -> Table:
+    """Every enrolment, or only those of one module, presentation or student."""
+    params = [list(checkpoints), module, module, presentation, presentation, student, student]
+    rows = db.execute(_query(), params).fetchall()
+    if not rows:
+        raise LookupError("no student matches, or none was still enrolled on those days")
     cols = list(zip(*rows, strict=True))
     (
         module,

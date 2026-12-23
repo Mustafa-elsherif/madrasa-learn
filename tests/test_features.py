@@ -80,3 +80,11 @@ def test_the_real_table(db):
     t = f.build(db, checkpoints=(14,))
     assert len(t) == 28_119 and t.x.shape[1] == len(f.NAMES)
     assert 0.44 < t.at_risk.mean() < 0.46
+
+
+def test_a_single_student_can_be_selected(tiny):
+    t = f.build(tiny, checkpoints=(14,), student=2)
+    assert list(t.student) == [2]
+    assert len(f.build(tiny, checkpoints=(14,), module="AAA", presentation="2013J")) == 2
+    with pytest.raises(LookupError):
+        f.build(tiny, checkpoints=(14,), student=3)  # unregistered on day 10
