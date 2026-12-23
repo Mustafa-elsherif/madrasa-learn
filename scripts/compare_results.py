@@ -1,7 +1,9 @@
 """Check that a fresh evaluation matches the committed one within a small tolerance.
 
-Tree models can differ slightly between library versions and processors, so the
-numbers must agree closely, not bit for bit. Counts must agree exactly.
+The recurrent network trains slightly differently on other processors, so numbers that
+depend on its forecasts must agree closely, not bit for bit. Counts of the data itself
+must agree exactly. A median of days jumps between the days students left, so it gets a
+fixed allowance.
 """
 
 from __future__ import annotations
@@ -10,7 +12,9 @@ import json
 import pathlib
 import sys
 
-TOLERANCE = 0.02  # relative; the network trains slightly differently on other processors
+TOLERANCE = 0.02  # relative
+EXACT = {"rows", "students", "development", "test", "students_in_test"}  # counts of data
+ALLOWANCE = {"median_days_of_warning": 7.0}  # days
 
 
 def walk(a, b, path=""):
@@ -26,11 +30,12 @@ def walk(a, b, path=""):
             return
         for i, (x, y) in enumerate(zip(a, b, strict=True)):
             yield from walk(x, y, f"{path}[{i}]")
-    elif isinstance(a, bool) or (isinstance(a, int) and isinstance(b, int)):
+    elif isinstance(a, bool) or (isinstance(a, int) and path.rsplit(".", 1)[-1] in EXACT):
         if a != b:
             yield f"{path}: {a} != {b}"
     elif isinstance(a, float | int):
-        if abs(a - b) > TOLERANCE * max(abs(a), 1.0):
+        allowed = ALLOWANCE.get(path.rsplit(".", 1)[-1], TOLERANCE * max(abs(a), 1.0))
+        if abs(a - b) > allowed:
             yield f"{path}: {a} vs {b}"
     elif a != b:
         yield f"{path}: {a!r} != {b!r}"
