@@ -76,3 +76,16 @@ jobs:
           cp docs/results.json "$RUNNER_TEMP/committed.json"
           python scripts/evaluate.py > /dev/null
           python scripts/compare_results.py "$RUNNER_TEMP/committed.json" docs/results.json
+
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker build -t madrasa .
+      - name: Check the files and list students without a network
+        run: |
+          docker run --rm --network none madrasa check | grep '"as_published": true'
+          docker run --rm --network none madrasa list BBB 2014J --day 56 --top 3 | grep "risk"
