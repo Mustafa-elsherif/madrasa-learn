@@ -66,7 +66,6 @@ enrolled AS (
       AND d.day < c.module_presentation_length
       AND (?::VARCHAR IS NULL OR i.code_module = ?::VARCHAR)
       AND (?::VARCHAR IS NULL OR i.code_presentation = ?::VARCHAR)
-      AND (?::DOUBLE IS NULL OR i.id_student = ?::DOUBLE)
 ),
 clicks AS (
     SELECT e.code_module, e.code_presentation, e.id_student, e.day,
@@ -115,6 +114,9 @@ LEFT JOIN clicks k USING (code_module, code_presentation, id_student, day)
 LEFT JOIN due u USING (code_module, code_presentation, id_student, day)
 ORDER BY e.code_presentation, e.code_module, e.day, e.id_student
 """
+# The percentile compares a student with the whole cohort, so one student is picked only
+# after it is computed.
+ONE = "SELECT * FROM ({query}) WHERE id_student = ?::DOUBLE"
 
 
 def _query() -> str:
@@ -168,8 +170,11 @@ def build(
     student: int | None = None,
 ) -> Table:
     """Every enrolment, or only those of one module, presentation or student."""
-    params = [list(checkpoints), module, module, presentation, presentation, student, student]
-    rows = db.execute(_query(), params).fetchall()
+    params = [list(checkpoints), module, module, presentation, presentation]
+    if student is None:
+        rows = db.execute(_query(), params).fetchall()
+    else:
+        rows = db.execute(ONE.format(query=_query()), [*params, student]).fetchall()
     if not rows:
         raise LookupError("no student matches, or none was still enrolled on those days")
     cols = list(zip(*rows, strict=True))

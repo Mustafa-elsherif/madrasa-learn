@@ -85,6 +85,8 @@ def test_the_real_table(db):
 def test_a_single_student_can_be_selected(tiny):
     t = f.build(tiny, checkpoints=(14,), student=2)
     assert list(t.student) == [2]
+    everyone = f.build(tiny, checkpoints=(14,))
+    assert col(t, "click_percentile")[0] == col(everyone, "click_percentile")[1]
     assert len(f.build(tiny, checkpoints=(14,), module="AAA", presentation="2013J")) == 2
     with pytest.raises(LookupError):
         f.build(tiny, checkpoints=(14,), student=3)  # unregistered on day 10
