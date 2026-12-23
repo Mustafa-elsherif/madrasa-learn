@@ -17,7 +17,7 @@ AUC, with 95% intervals from resampling students:
 | 112 | **0.867** [0.859–0.875] | 0.857 | 0.868 | 0.855 | 0.754 |
 | 196 | **0.931** [0.924–0.937] | 0.923 | 0.930 | 0.919 | 0.832 |
 
-On the test term the network did slightly better than the trees, the reverse of 2014B; averaging them was the safer choice either way. All models beat the common rule of calling the students who have been silent longest, by 0.08 to 0.10 AUC. The linear model is close to the trees after the first two months, but 0.05 behind on day 14, when there is least to go on.
+On the test term the network did slightly better than the trees, the reverse of 2014B; averaging them was the safer choice either way. All models beat the common rule of calling the students who have been silent longest, by 0.08 to 0.12 AUC. The linear model is close to the trees after the first two months, but 0.05 behind on day 14, when there is least to go on.
 
 ![Ranking quality and reach by day](results.png)
 
@@ -35,15 +35,15 @@ If a tutor team calls the 10% of students with the highest risk in each module o
 | 56 | 93% | 24% |
 | 196 | 99.7% | 35% |
 
-Calling the students silent longest gives 71%, 86% and 97%. The gap is largest early, when the list matters most. Calling one in ten cannot reach most of the students at risk, who are 35–45% of each module; the list says who to call first, not that the others are safe.
+Calling the students silent longest gives 71%, 86% and 97%. The gap is largest early, when the list matters most. Calling one in ten cannot reach most of the students at risk, who are 29–42% of the students still enrolled; the list says who to call first, not that the others are safe.
 
 ## How early
 
-Of 1,840 students who withdrew after day 14, 35% were on a call list before they left, a median of 47 days before, and 30% at least two weeks before. Most of the rest left from the middle of the risk ranking, without a long silence first.
+Of 1,840 students who withdrew after day 14, 35% were on a call list before they left, a median of 47 days before, and 30% at least two weeks before. The other 65% were never in the top tenth of their module before leaving.
 
 ## Demographics
 
-Adding gender, disability, age, region and area deprivation as inputs raises AUC by at most 0.005 on any day (0.716 against 0.711 for the trees on day 14). They are left out: the gain is within the noise, and a model that ranks students by who they are rather than what they do is harder to defend. See [fairness](fairness.md) for how the shipped model treats each group.
+Adding gender, disability, age, region and area deprivation as inputs raises the trees' AUC by at most 0.007 on any day (0.749 against 0.742 on day 28), and by about 0.001 after day 56. They are left out: the gain is within the noise, and a model that ranks students by who they are rather than what they do is harder to defend. See [fairness](fairness.md) for how the shipped model treats each group.
 
 ## Limits
 
