@@ -125,6 +125,8 @@ def build(db: duckdb.DuckDBPyConnection) -> Sequences:
         if kind == "enrol":
             continue
         week = int(week)
+        v1 = None if v1 is None else float(v1)
+        v2 = None if v2 is None else float(v2)
         if kind == "click":
             weekly[k, week, kinds.get(a, len(ACTIVITY))] += v1
             days[k, week] += v2
