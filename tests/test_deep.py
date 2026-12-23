@@ -26,8 +26,8 @@ def fake(n=400, seed=0):
 def test_it_learns_a_simple_signal():
     s = fake()
     rows = np.arange(len(s.at_risk))
-    model, history = deep.train(s, rows[:300], 6, valid=rows[300:])
-    assert len(history) == 6 and history[-1] < history[0]
+    model, history = deep.train(s, rows[:300], 8, valid=rows[300:], batch=32)
+    assert len(history) == 8 and history[-1] < history[0]
     p = deep.predict(model, s, rows[300:])
     late = p[:, -1]
     assert late[s.at_risk[300:] == 1].mean() > late[s.at_risk[300:] == 0].mean() + 0.2
