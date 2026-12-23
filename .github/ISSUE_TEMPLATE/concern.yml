@@ -1,0 +1,11 @@
+name: A ranking or a reason looks wrong
+description: A student, module or group that the model seems to treat badly
+labels: [model]
+body:
+  - type: input
+    id: where
+    attributes: { label: Module, term and day }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: What looks wrong, and why }
