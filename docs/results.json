@@ -1,0 +1,1005 @@
+{
+  "split": {
+    "development": [
+      "2013B",
+      "2013J",
+      "2014B"
+    ],
+    "test": "2014J",
+    "rows": {
+      "development": 135881,
+      "test": 67909
+    },
+    "students_in_test": 9361
+  },
+  "choice_on_2014B": {
+    "mean_auc": {
+      "trees": 0.8592,
+      "recurrent": 0.8461,
+      "average": 0.8627
+    },
+    "chosen": "Average of the two",
+    "recurrent_epochs": 11,
+    "recurrent_valid_loss": [
+      0.5121,
+      0.5096,
+      0.482,
+      0.4757,
+      0.4709,
+      0.4686,
+      0.4825,
+      0.4749,
+      0.4604,
+      0.4598,
+      0.4547,
+      0.4561,
+      0.4626,
+      0.459,
+      0.4655,
+      0.4595,
+      0.4593,
+      0.4581,
+      0.4578,
+      0.4627
+    ]
+  },
+  "capacity_share": 0.1,
+  "by_day": {
+    "14": {
+      "Trees": {
+        "auc": 0.709,
+        "average_precision": 0.6045,
+        "brier": 0.2133,
+        "calibration_error": 0.0199,
+        "students": 9361,
+        "at_risk_share": 0.417,
+        "auc_ci95": [
+          0.697,
+          0.718
+        ]
+      },
+      "Recurrent network": {
+        "auc": 0.7244,
+        "average_precision": 0.6502,
+        "brier": 0.2066,
+        "calibration_error": 0.0121,
+        "students": 9361,
+        "at_risk_share": 0.417,
+        "auc_ci95": [
+          0.714,
+          0.734
+        ]
+      },
+      "Average of the two": {
+        "auc": 0.7225,
+        "average_precision": 0.6489,
+        "brier": 0.2073,
+        "calibration_error": 0.0099,
+        "students": 9361,
+        "at_risk_share": 0.417,
+        "auc_ci95": [
+          0.711,
+          0.731
+        ]
+      },
+      "Linear": {
+        "auc": 0.6735,
+        "average_precision": 0.5557,
+        "brier": 0.2449,
+        "calibration_error": 0.109,
+        "students": 9361,
+        "at_risk_share": 0.417,
+        "auc_ci95": [
+          0.662,
+          0.685
+        ]
+      },
+      "Trees with demographics": {
+        "auc": 0.7184,
+        "average_precision": 0.629,
+        "brier": 0.2117,
+        "calibration_error": 0.04,
+        "students": 9361,
+        "at_risk_share": 0.417,
+        "auc_ci95": [
+          0.707,
+          0.727
+        ]
+      },
+      "Days since last active": {
+        "auc": 0.645,
+        "auc_ci95": [
+          0.634,
+          0.656
+        ],
+        "average_precision": 0.561,
+        "students": 9361,
+        "at_risk_share": 0.417
+      }
+    },
+    "28": {
+      "Trees": {
+        "auc": 0.7417,
+        "average_precision": 0.6577,
+        "brier": 0.2041,
+        "calibration_error": 0.0491,
+        "students": 9216,
+        "at_risk_share": 0.4079,
+        "auc_ci95": [
+          0.732,
+          0.751
+        ]
+      },
+      "Recurrent network": {
+        "auc": 0.7527,
+        "average_precision": 0.6951,
+        "brier": 0.1954,
+        "calibration_error": 0.0316,
+        "students": 9216,
+        "at_risk_share": 0.4079,
+        "auc_ci95": [
+          0.743,
+          0.762
+        ]
+      },
+      "Average of the two": {
+        "auc": 0.7528,
+        "average_precision": 0.6881,
+        "brier": 0.197,
+        "calibration_error": 0.0353,
+        "students": 9216,
+        "at_risk_share": 0.4079,
+        "auc_ci95": [
+          0.743,
+          0.762
+        ]
+      },
+      "Linear": {
+        "auc": 0.7064,
+        "average_precision": 0.5639,
+        "brier": 0.2381,
+        "calibration_error": 0.1577,
+        "students": 9216,
+        "at_risk_share": 0.4079,
+        "auc_ci95": [
+          0.695,
+          0.716
+        ]
+      },
+      "Trees with demographics": {
+        "auc": 0.7512,
+        "average_precision": 0.6818,
+        "brier": 0.2028,
+        "calibration_error": 0.0482,
+        "students": 9216,
+        "at_risk_share": 0.4079,
+        "auc_ci95": [
+          0.741,
+          0.76
+        ]
+      },
+      "Days since last active": {
+        "auc": 0.6582,
+        "auc_ci95": [
+          0.647,
+          0.669
+        ],
+        "average_precision": 0.5759,
+        "students": 9216,
+        "at_risk_share": 0.4079
+      }
+    },
+    "56": {
+      "Trees": {
+        "auc": 0.7958,
+        "average_precision": 0.731,
+        "brier": 0.1759,
+        "calibration_error": 0.0318,
+        "students": 8879,
+        "at_risk_share": 0.3854,
+        "auc_ci95": [
+          0.786,
+          0.806
+        ]
+      },
+      "Recurrent network": {
+        "auc": 0.8025,
+        "average_precision": 0.7541,
+        "brier": 0.1724,
+        "calibration_error": 0.0448,
+        "students": 8879,
+        "at_risk_share": 0.3854,
+        "auc_ci95": [
+          0.791,
+          0.812
+        ]
+      },
+      "Average of the two": {
+        "auc": 0.8042,
+        "average_precision": 0.7519,
+        "brier": 0.171,
+        "calibration_error": 0.0324,
+        "students": 8879,
+        "at_risk_share": 0.3854,
+        "auc_ci95": [
+          0.793,
+          0.813
+        ]
+      },
+      "Linear": {
+        "auc": 0.7846,
+        "average_precision": 0.7013,
+        "brier": 0.185,
+        "calibration_error": 0.0652,
+        "students": 8879,
+        "at_risk_share": 0.3854,
+        "auc_ci95": [
+          0.773,
+          0.793
+        ]
+      },
+      "Trees with demographics": {
+        "auc": 0.8002,
+        "average_precision": 0.7423,
+        "brier": 0.176,
+        "calibration_error": 0.0385,
+        "students": 8879,
+        "at_risk_share": 0.3854,
+        "auc_ci95": [
+          0.79,
+          0.809
+        ]
+      },
+      "Days since last active": {
+        "auc": 0.7116,
+        "auc_ci95": [
+          0.7,
+          0.722
+        ],
+        "average_precision": 0.6426,
+        "students": 8879,
+        "at_risk_share": 0.3854
+      }
+    },
+    "84": {
+      "Trees": {
+        "auc": 0.8206,
+        "average_precision": 0.7542,
+        "brier": 0.1617,
+        "calibration_error": 0.0323,
+        "students": 8568,
+        "at_risk_share": 0.3631,
+        "auc_ci95": [
+          0.813,
+          0.83
+        ]
+      },
+      "Recurrent network": {
+        "auc": 0.8307,
+        "average_precision": 0.7796,
+        "brier": 0.1536,
+        "calibration_error": 0.0248,
+        "students": 8568,
+        "at_risk_share": 0.3631,
+        "auc_ci95": [
+          0.823,
+          0.84
+        ]
+      },
+      "Average of the two": {
+        "auc": 0.8302,
+        "average_precision": 0.7762,
+        "brier": 0.1545,
+        "calibration_error": 0.0232,
+        "students": 8568,
+        "at_risk_share": 0.3631,
+        "auc_ci95": [
+          0.823,
+          0.839
+        ]
+      },
+      "Linear": {
+        "auc": 0.805,
+        "average_precision": 0.723,
+        "brier": 0.1676,
+        "calibration_error": 0.0229,
+        "students": 8568,
+        "at_risk_share": 0.3631,
+        "auc_ci95": [
+          0.796,
+          0.814
+        ]
+      },
+      "Trees with demographics": {
+        "auc": 0.8244,
+        "average_precision": 0.7635,
+        "brier": 0.1644,
+        "calibration_error": 0.0515,
+        "students": 8568,
+        "at_risk_share": 0.3631,
+        "auc_ci95": [
+          0.816,
+          0.834
+        ]
+      },
+      "Days since last active": {
+        "auc": 0.7145,
+        "auc_ci95": [
+          0.702,
+          0.726
+        ],
+        "average_precision": 0.6371,
+        "students": 8568,
+        "at_risk_share": 0.3631
+      }
+    },
+    "112": {
+      "Trees": {
+        "auc": 0.8573,
+        "average_precision": 0.7979,
+        "brier": 0.1381,
+        "calibration_error": 0.0173,
+        "students": 8319,
+        "at_risk_share": 0.344,
+        "auc_ci95": [
+          0.849,
+          0.866
+        ]
+      },
+      "Recurrent network": {
+        "auc": 0.8679,
+        "average_precision": 0.8232,
+        "brier": 0.1306,
+        "calibration_error": 0.0234,
+        "students": 8319,
+        "at_risk_share": 0.344,
+        "auc_ci95": [
+          0.86,
+          0.876
+        ]
+      },
+      "Average of the two": {
+        "auc": 0.8673,
+        "average_precision": 0.8194,
+        "brier": 0.1314,
+        "calibration_error": 0.0094,
+        "students": 8319,
+        "at_risk_share": 0.344,
+        "auc_ci95": [
+          0.859,
+          0.875
+        ]
+      },
+      "Linear": {
+        "auc": 0.8552,
+        "average_precision": 0.7939,
+        "brier": 0.1434,
+        "calibration_error": 0.0548,
+        "students": 8319,
+        "at_risk_share": 0.344,
+        "auc_ci95": [
+          0.846,
+          0.864
+        ]
+      },
+      "Trees with demographics": {
+        "auc": 0.8613,
+        "average_precision": 0.8068,
+        "brier": 0.1379,
+        "calibration_error": 0.0329,
+        "students": 8319,
+        "at_risk_share": 0.344,
+        "auc_ci95": [
+          0.853,
+          0.87
+        ]
+      },
+      "Days since last active": {
+        "auc": 0.7536,
+        "auc_ci95": [
+          0.743,
+          0.763
+        ],
+        "average_precision": 0.682,
+        "students": 8319,
+        "at_risk_share": 0.344
+      }
+    },
+    "140": {
+      "Trees": {
+        "auc": 0.8818,
+        "average_precision": 0.8245,
+        "brier": 0.1221,
+        "calibration_error": 0.02,
+        "students": 8105,
+        "at_risk_share": 0.3267,
+        "auc_ci95": [
+          0.874,
+          0.89
+        ]
+      },
+      "Recurrent network": {
+        "auc": 0.8924,
+        "average_precision": 0.8478,
+        "brier": 0.115,
+        "calibration_error": 0.0317,
+        "students": 8105,
+        "at_risk_share": 0.3267,
+        "auc_ci95": [
+          0.885,
+          0.9
+        ]
+      },
+      "Average of the two": {
+        "auc": 0.8909,
+        "average_precision": 0.8448,
+        "brier": 0.1153,
+        "calibration_error": 0.019,
+        "students": 8105,
+        "at_risk_share": 0.3267,
+        "auc_ci95": [
+          0.884,
+          0.899
+        ]
+      },
+      "Linear": {
+        "auc": 0.8774,
+        "average_precision": 0.8199,
+        "brier": 0.1297,
+        "calibration_error": 0.0619,
+        "students": 8105,
+        "at_risk_share": 0.3267,
+        "auc_ci95": [
+          0.87,
+          0.886
+        ]
+      },
+      "Trees with demographics": {
+        "auc": 0.8845,
+        "average_precision": 0.8319,
+        "brier": 0.1222,
+        "calibration_error": 0.0337,
+        "students": 8105,
+        "at_risk_share": 0.3267,
+        "auc_ci95": [
+          0.878,
+          0.892
+        ]
+      },
+      "Days since last active": {
+        "auc": 0.7924,
+        "auc_ci95": [
+          0.781,
+          0.803
+        ],
+        "average_precision": 0.7248,
+        "students": 8105,
+        "at_risk_share": 0.3267
+      }
+    },
+    "168": {
+      "Trees": {
+        "auc": 0.909,
+        "average_precision": 0.8533,
+        "brier": 0.1013,
+        "calibration_error": 0.0113,
+        "students": 7800,
+        "at_risk_share": 0.3004,
+        "auc_ci95": [
+          0.902,
+          0.916
+        ]
+      },
+      "Recurrent network": {
+        "auc": 0.9174,
+        "average_precision": 0.8719,
+        "brier": 0.0961,
+        "calibration_error": 0.0314,
+        "students": 7800,
+        "at_risk_share": 0.3004,
+        "auc_ci95": [
+          0.91,
+          0.923
+        ]
+      },
+      "Average of the two": {
+        "auc": 0.9168,
+        "average_precision": 0.8701,
+        "brier": 0.0956,
+        "calibration_error": 0.0151,
+        "students": 7800,
+        "at_risk_share": 0.3004,
+        "auc_ci95": [
+          0.91,
+          0.923
+        ]
+      },
+      "Linear": {
+        "auc": 0.9027,
+        "average_precision": 0.846,
+        "brier": 0.1091,
+        "calibration_error": 0.0509,
+        "students": 7800,
+        "at_risk_share": 0.3004,
+        "auc_ci95": [
+          0.895,
+          0.91
+        ]
+      },
+      "Trees with demographics": {
+        "auc": 0.9108,
+        "average_precision": 0.8584,
+        "brier": 0.1011,
+        "calibration_error": 0.0225,
+        "students": 7800,
+        "at_risk_share": 0.3004,
+        "auc_ci95": [
+          0.903,
+          0.918
+        ]
+      },
+      "Days since last active": {
+        "auc": 0.825,
+        "auc_ci95": [
+          0.814,
+          0.836
+        ],
+        "average_precision": 0.7609,
+        "students": 7800,
+        "at_risk_share": 0.3004
+      }
+    },
+    "196": {
+      "Trees": {
+        "auc": 0.9226,
+        "average_precision": 0.8703,
+        "brier": 0.0904,
+        "calibration_error": 0.0137,
+        "students": 7661,
+        "at_risk_share": 0.2877,
+        "auc_ci95": [
+          0.916,
+          0.929
+        ]
+      },
+      "Recurrent network": {
+        "auc": 0.9297,
+        "average_precision": 0.8879,
+        "brier": 0.0839,
+        "calibration_error": 0.0184,
+        "students": 7661,
+        "at_risk_share": 0.2877,
+        "auc_ci95": [
+          0.923,
+          0.936
+        ]
+      },
+      "Average of the two": {
+        "auc": 0.9303,
+        "average_precision": 0.8873,
+        "brier": 0.0841,
+        "calibration_error": 0.0135,
+        "students": 7661,
+        "at_risk_share": 0.2877,
+        "auc_ci95": [
+          0.924,
+          0.936
+        ]
+      },
+      "Linear": {
+        "auc": 0.9186,
+        "average_precision": 0.8644,
+        "brier": 0.0965,
+        "calibration_error": 0.0425,
+        "students": 7661,
+        "at_risk_share": 0.2877,
+        "auc_ci95": [
+          0.912,
+          0.925
+        ]
+      },
+      "Trees with demographics": {
+        "auc": 0.9248,
+        "average_precision": 0.8754,
+        "brier": 0.09,
+        "calibration_error": 0.0227,
+        "students": 7661,
+        "at_risk_share": 0.2877,
+        "auc_ci95": [
+          0.918,
+          0.931
+        ]
+      },
+      "Days since last active": {
+        "auc": 0.8322,
+        "auc_ci95": [
+          0.821,
+          0.844
+        ],
+        "average_precision": 0.7752,
+        "students": 7661,
+        "at_risk_share": 0.2877
+      }
+    }
+  },
+  "capacity": {
+    "Trees": {
+      "14": {
+        "contacted": 936,
+        "precision": 0.7062,
+        "reached": 0.1693
+      },
+      "28": {
+        "contacted": 922,
+        "precision": 0.82,
+        "reached": 0.2011
+      },
+      "56": {
+        "contacted": 888,
+        "precision": 0.9234,
+        "reached": 0.2396
+      },
+      "84": {
+        "contacted": 856,
+        "precision": 0.9486,
+        "reached": 0.261
+      },
+      "112": {
+        "contacted": 832,
+        "precision": 0.9808,
+        "reached": 0.2851
+      },
+      "140": {
+        "contacted": 812,
+        "precision": 0.9815,
+        "reached": 0.301
+      },
+      "168": {
+        "contacted": 781,
+        "precision": 0.9923,
+        "reached": 0.3308
+      },
+      "196": {
+        "contacted": 766,
+        "precision": 0.9961,
+        "reached": 0.3462
+      }
+    },
+    "Recurrent network": {
+      "14": {
+        "contacted": 936,
+        "precision": 0.7479,
+        "reached": 0.1793
+      },
+      "28": {
+        "contacted": 922,
+        "precision": 0.8471,
+        "reached": 0.2078
+      },
+      "56": {
+        "contacted": 888,
+        "precision": 0.9167,
+        "reached": 0.2379
+      },
+      "84": {
+        "contacted": 856,
+        "precision": 0.9614,
+        "reached": 0.2645
+      },
+      "112": {
+        "contacted": 832,
+        "precision": 0.9868,
+        "reached": 0.2869
+      },
+      "140": {
+        "contacted": 812,
+        "precision": 0.9938,
+        "reached": 0.3048
+      },
+      "168": {
+        "contacted": 781,
+        "precision": 0.9936,
+        "reached": 0.3312
+      },
+      "196": {
+        "contacted": 766,
+        "precision": 0.9961,
+        "reached": 0.3462
+      }
+    },
+    "Average of the two": {
+      "14": {
+        "contacted": 936,
+        "precision": 0.7543,
+        "reached": 0.1808
+      },
+      "28": {
+        "contacted": 922,
+        "precision": 0.846,
+        "reached": 0.2075
+      },
+      "56": {
+        "contacted": 888,
+        "precision": 0.9302,
+        "reached": 0.2414
+      },
+      "84": {
+        "contacted": 856,
+        "precision": 0.9626,
+        "reached": 0.2649
+      },
+      "112": {
+        "contacted": 832,
+        "precision": 0.988,
+        "reached": 0.2872
+      },
+      "140": {
+        "contacted": 812,
+        "precision": 0.9926,
+        "reached": 0.3044
+      },
+      "168": {
+        "contacted": 781,
+        "precision": 0.9923,
+        "reached": 0.3308
+      },
+      "196": {
+        "contacted": 766,
+        "precision": 0.9974,
+        "reached": 0.3466
+      }
+    },
+    "Linear": {
+      "14": {
+        "contacted": 936,
+        "precision": 0.7083,
+        "reached": 0.1698
+      },
+      "28": {
+        "contacted": 922,
+        "precision": 0.7766,
+        "reached": 0.1905
+      },
+      "56": {
+        "contacted": 888,
+        "precision": 0.9043,
+        "reached": 0.2347
+      },
+      "84": {
+        "contacted": 856,
+        "precision": 0.9206,
+        "reached": 0.2533
+      },
+      "112": {
+        "contacted": 832,
+        "precision": 0.9639,
+        "reached": 0.2802
+      },
+      "140": {
+        "contacted": 812,
+        "precision": 0.9815,
+        "reached": 0.301
+      },
+      "168": {
+        "contacted": 781,
+        "precision": 0.9885,
+        "reached": 0.3295
+      },
+      "196": {
+        "contacted": 766,
+        "precision": 0.9922,
+        "reached": 0.3448
+      }
+    },
+    "Trees with demographics": {
+      "14": {
+        "contacted": 936,
+        "precision": 0.7276,
+        "reached": 0.1744
+      },
+      "28": {
+        "contacted": 922,
+        "precision": 0.8525,
+        "reached": 0.2091
+      },
+      "56": {
+        "contacted": 888,
+        "precision": 0.9178,
+        "reached": 0.2382
+      },
+      "84": {
+        "contacted": 856,
+        "precision": 0.9463,
+        "reached": 0.2604
+      },
+      "112": {
+        "contacted": 832,
+        "precision": 0.9772,
+        "reached": 0.2841
+      },
+      "140": {
+        "contacted": 812,
+        "precision": 0.9865,
+        "reached": 0.3025
+      },
+      "168": {
+        "contacted": 781,
+        "precision": 0.991,
+        "reached": 0.3303
+      },
+      "196": {
+        "contacted": 766,
+        "precision": 0.9961,
+        "reached": 0.3462
+      }
+    },
+    "Days since last active": {
+      "14": {
+        "contacted": 936,
+        "precision": 0.7073,
+        "reached": 0.1696
+      },
+      "28": {
+        "contacted": 922,
+        "precision": 0.7505,
+        "reached": 0.1841
+      },
+      "56": {
+        "contacted": 888,
+        "precision": 0.8615,
+        "reached": 0.2236
+      },
+      "84": {
+        "contacted": 856,
+        "precision": 0.875,
+        "reached": 0.2408
+      },
+      "112": {
+        "contacted": 832,
+        "precision": 0.9231,
+        "reached": 0.2683
+      },
+      "140": {
+        "contacted": 812,
+        "precision": 0.9483,
+        "reached": 0.2908
+      },
+      "168": {
+        "contacted": 781,
+        "precision": 0.9757,
+        "reached": 0.3252
+      },
+      "196": {
+        "contacted": 766,
+        "precision": 0.9739,
+        "reached": 0.3385
+      }
+    }
+  },
+  "fairness": {
+    "gender": {
+      "F": {
+        "rows": 28766,
+        "at_risk_share": 0.337,
+        "mean_predicted": 0.3575,
+        "auc": 0.8172,
+        "flagged_share": 0.0933,
+        "contacted": 2685,
+        "precision": 0.9035,
+        "reached": 0.2503
+      },
+      "M": {
+        "rows": 39143,
+        "at_risk_share": 0.3719,
+        "mean_predicted": 0.3477,
+        "auc": 0.8664,
+        "flagged_share": 0.1049,
+        "contacted": 4108,
+        "precision": 0.9438,
+        "reached": 0.2663
+      }
+    },
+    "disability": {
+      "N": {
+        "rows": 61841,
+        "at_risk_share": 0.3463,
+        "mean_predicted": 0.3448,
+        "auc": 0.8433,
+        "flagged_share": 0.0964,
+        "contacted": 5960,
+        "precision": 0.9267,
+        "reached": 0.2579
+      },
+      "Y": {
+        "rows": 6068,
+        "at_risk_share": 0.4674,
+        "mean_predicted": 0.4233,
+        "auc": 0.8586,
+        "flagged_share": 0.1373,
+        "contacted": 833,
+        "precision": 0.9364,
+        "reached": 0.275
+      }
+    },
+    "age_band": {
+      "0-35": {
+        "rows": 46464,
+        "at_risk_share": 0.3721,
+        "mean_predicted": 0.3698,
+        "auc": 0.8516,
+        "flagged_share": 0.1107,
+        "contacted": 5144,
+        "precision": 0.9333,
+        "reached": 0.2777
+      },
+      "35-55": {
+        "rows": 20804,
+        "at_risk_share": 0.3255,
+        "mean_predicted": 0.3147,
+        "auc": 0.8307,
+        "flagged_share": 0.0773,
+        "contacted": 1608,
+        "precision": 0.9129,
+        "reached": 0.2168
+      },
+      "55<=": {
+        "rows": 641,
+        "at_risk_share": 0.3011,
+        "mean_predicted": 0.2528,
+        "auc": 0.8712,
+        "flagged_share": 0.064,
+        "contacted": 41,
+        "precision": 0.8293,
+        "reached": 0.1762
+      }
+    },
+    "deprivation": {
+      "least deprived 30%": {
+        "rows": 18076,
+        "at_risk_share": 0.3118,
+        "mean_predicted": 0.3188,
+        "auc": 0.8431,
+        "flagged_share": 0.0777,
+        "contacted": 1405,
+        "precision": 0.9103,
+        "reached": 0.2269
+      },
+      "middle 40%": {
+        "rows": 27386,
+        "at_risk_share": 0.3512,
+        "mean_predicted": 0.3535,
+        "auc": 0.8372,
+        "flagged_share": 0.1016,
+        "contacted": 2783,
+        "precision": 0.9195,
+        "reached": 0.2661
+      },
+      "most deprived 30%": {
+        "rows": 19686,
+        "at_risk_share": 0.4229,
+        "mean_predicted": 0.3921,
+        "auc": 0.8527,
+        "flagged_share": 0.1258,
+        "contacted": 2477,
+        "precision": 0.9459,
+        "reached": 0.2814
+      },
+      "not recorded": {
+        "rows": 2761,
+        "at_risk_share": 0.2438,
+        "mean_predicted": 0.265,
+        "auc": 0.8494,
+        "flagged_share": 0.0464,
+        "contacted": 128,
+        "precision": 0.9531,
+        "reached": 0.1813
+      }
+    }
+  },
+  "lead_time": {
+    "students": 1840,
+    "warned_before_leaving": 0.3549,
+    "median_days_of_warning": 49.0,
+    "warned_two_weeks_or_more": 0.3016
+  }
+}
