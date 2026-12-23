@@ -16,7 +16,12 @@ DEVELOPMENT = ("2013B", "2013J", "2014B")
 TEST = "2014J"
 
 
-def trees(seed: int = 0, categorical=(NAMES.index("module"),)) -> HistGradientBoostingClassifier:
+MODULE = NAMES.index("module")
+
+
+def trees(
+    seed: int = 0, categorical: tuple[int, ...] = (MODULE,)
+) -> HistGradientBoostingClassifier:
     return HistGradientBoostingClassifier(
         learning_rate=0.06,
         max_iter=400,
