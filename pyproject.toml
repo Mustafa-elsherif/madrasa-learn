@@ -22,6 +22,7 @@ madrasa = "madrasa.cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/madrasa"]
+artifacts = ["src/madrasa/files.sha256"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
