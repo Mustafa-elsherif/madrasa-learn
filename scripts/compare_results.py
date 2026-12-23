@@ -35,6 +35,8 @@ def walk(a, b, path=""):
             yield f"{path}: {a} != {b}"
     elif isinstance(a, float | int):
         allowed = ALLOWANCE.get(path.rsplit(".", 1)[-1], TOLERANCE * max(abs(a), 1.0))
+        if isinstance(a, int):
+            allowed = max(allowed, 1.0)  # a small count can move by one student
         if abs(a - b) > allowed:
             yield f"{path}: {a} vs {b}"
     elif a != b:
