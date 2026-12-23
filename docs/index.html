@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Madrasa early warning</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="room" aria-hidden="true"></div>
+<main class="stage">
+  <nav class="rail glass" aria-label="Sections">
+    <a href="#module" class="on" aria-label="Module"><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c0 2 10 2 10 0v-5"/></svg></a>
+    <a href="#contact" aria-label="Contact list"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6"/><path d="M16 6h5M16 10h5M18 14h3"/></svg></a>
+    <a href="#trust" aria-label="Accuracy"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 3 8-9"/><path d="M3 21h18"/></svg></a>
+    <a href="#fairness" aria-label="Fairness"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z"/></svg></a>
+    <a href="https://github.com/Mustafa-elsherif/madrasa-learn" aria-label="Source code"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></a>
+  </nav>
+
+  <div class="board">
+    <header class="top glass" id="module">
+      <div>
+        <h1>Madrasa <span lang="ar">مدرسة</span></h1>
+        <p>Which students to call first, week by week, in the October 2014 term of seven Open University modules. The model never saw this term.</p>
+      </div>
+      <label class="week"><span>Day of the course: <b id="day-label">56</b></span>
+        <input type="range" id="day" min="0" max="7" step="1" value="2" aria-describedby="day-label"></label>
+    </header>
+
+    <div class="chips glass" id="modules" role="group" aria-label="Module"><span class="chips-label">Module</span></div>
+
+    <section class="figures" aria-label="Key figures">
+      <article class="glass tile"><h2>Still enrolled</h2><p class="big" id="t-enrolled">–</p><p class="note" id="t-enrolled-note"></p></article>
+      <article class="glass tile"><h2>Calls this week</h2><p class="big" id="t-contact">–</p><p class="note">one student in ten, highest risk first</p></article>
+      <article class="glass tile"><h2>Of those, failed or withdrew</h2><p class="big" id="t-caught">–</p><p class="note" id="t-caught-note"></p></article>
+      <article class="glass tile"><h2>Silent for two weeks or more</h2><p class="big" id="t-silent">–</p><p class="note">the rule many schools use instead</p></article>
+    </section>
+
+    <section id="contact" class="glass panel list-panel" aria-live="polite">
+      <div class="panel-head"><h2 id="list-title">Call first</h2><button type="button" class="toggle" id="reveal" aria-pressed="false">Show what happened</button></div>
+      <ol id="students" class="students hidden"></ol>
+      <p class="note">Reasons are the facts that raise each student's risk most against the module's typical student on that day. Gender, disability, age, region and area deprivation are never model inputs.</p>
+    </section>
+
+    <section class="glass panel hist-panel">
+      <h2>Spread of risk</h2>
+      <svg id="hist" class="chart" role="img" aria-label="Number of students by risk"></svg>
+      <p class="note">Students by forecast chance of failing or withdrawing, in steps of 10%.</p>
+    </section>
+
+    <section class="glass panel lead-panel">
+      <h2>How early?</h2>
+      <ul id="lead" class="facts"></ul>
+    </section>
+
+    <section id="trust" class="glass panel auc-panel">
+      <div class="panel-head"><h2>How well it ranks students</h2><p class="note">AUC, test term</p></div>
+      <svg id="auc" class="chart" role="img" aria-label="Ranking quality by day"></svg>
+      <p class="legend"><span class="k l1"></span>Trees and network, averaged <span class="k l2"></span>Linear model <span class="k l3"></span>Days since last active</p>
+    </section>
+
+    <section class="glass panel reach-panel">
+      <div class="panel-head"><h2>Who the calls reach</h2><p class="note">share of students who went on to fail or withdraw</p></div>
+      <svg id="reach" class="chart" role="img" aria-label="Share reached by day"></svg>
+      <p class="legend"><span class="k l1"></span>Trees and network, averaged <span class="k l3"></span>Days since last active</p>
+    </section>
+
+    <section id="fairness" class="glass panel fair-panel">
+      <div class="panel-head"><h2>Is it fair?</h2><p class="note">all eight days of the test term, calling one in ten</p></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Group</th><th scope="col">Rows</th><th scope="col">Failed or withdrew</th><th scope="col">Mean forecast</th><th scope="col">AUC</th><th scope="col">Called</th><th scope="col">Of those who failed or withdrew, called</th></tr></thead>
+        <tbody id="fair"></tbody>
+      </table></div>
+      <p class="note" id="fair-note"></p>
+    </section>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
