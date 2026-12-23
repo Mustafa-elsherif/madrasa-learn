@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "madrasa-learn"
+version = "0.1.0"
+description = "Early warning for students at risk of failing or withdrawing, checked for fairness and tutor capacity"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Mustafa ElSherif" }]
+keywords = ["learning-analytics", "education", "early-warning", "fairness", "machine-learning"]
+dependencies = ["numpy>=1.26", "scikit-learn>=1.4", "duckdb>=1.1"]
+
+[project.optional-dependencies]
+deep = ["torch>=2.2"]
+dev = ["pytest>=8", "ruff>=0.6", "matplotlib>=3.8"]
+
+[project.scripts]
+madrasa = "madrasa.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/madrasa"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM"]
+per-file-ignores = { "tests/*" = ["S101", "S603", "S607"], "scripts/*" = ["S310"] }
