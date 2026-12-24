@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Madrasa early warning</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -22,10 +22,14 @@
 
   <div class="board">
     <header class="top glass" id="module">
-      <div>
+      <div class="title">
         <h1>Madrasa <span lang="ar">مدرسة</span></h1>
         <p>Which students to call first, week by week, in the October 2014 term of seven Open University modules. The model never saw this term.</p>
       </div>
+      <figure class="shot">
+        <img src="photos/walton-hall.webp" alt="Walton Hall, a red-brick house with white sash windows, hedges and wooden benches, on the Open University campus in Milton Keynes" width="1063" height="581">
+        <figcaption>Walton Hall, Open University. mattbuck, CC BY-SA 3.0</figcaption>
+      </figure>
       <label class="week"><span>Day of the course: <b id="day-label">56</b></span>
         <input type="range" id="day" min="0" max="7" step="1" value="2" aria-describedby="day-label"></label>
     </header>
@@ -78,6 +82,7 @@
     </section>
   </div>
 </main>
+<footer class="credit">Data: Kuzilek, Hlosta and Zdrahal, Open University Learning Analytics Dataset, Scientific Data (2017), CC BY 4.0. Photograph: Walton Hall on the Open University campus by mattbuck, CC BY-SA 3.0, Wikimedia Commons. Type: Crimson Pro and Source Sans 3, SIL Open Font License. Built by <a href="https://github.com/Mustafa-elsherif">Mustafa ElSherif</a>.</footer>
 <script src="app.js"></script>
 </body>
 </html>
