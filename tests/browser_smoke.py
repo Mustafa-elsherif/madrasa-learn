@@ -1,7 +1,6 @@
 """Open the page on a phone and a desktop size, and use every control."""
 
 import os
-import shutil
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
@@ -35,6 +34,9 @@ def exercise(page, port, width, shot=None):
     assert page.locator("#reach polyline").count() == 2
     assert page.locator("#fair tr").count() >= 14
     assert page.locator("#lead li").count() == 3
+    # The photograph and the typefaces come from the site itself.
+    assert page.evaluate("document.querySelector('.shot img').naturalWidth") > 0
+    assert page.evaluate("document.fonts.check('600 40px Crimson')")
     page.goto(f"http://127.0.0.1:{port}/#DDD/112", wait_until="networkidle")
     page.wait_for_function("document.querySelector('#list-title').textContent.includes('DDD')")
     assert "day 112" in page.inner_text("#list-title")
@@ -53,14 +55,12 @@ if __name__ == "__main__":
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as http:
         Thread(target=http.serve_forever, daemon=True).start()
         with sync_playwright() as p:
-            browser = p.chromium.launch(
-                executable_path=os.getenv("CHROME_BIN") or shutil.which("google-chrome")
-            )
+            browser = p.chromium.launch(channel=os.getenv("BROWSER_CHANNEL") or None)
             for width, height in ((390, 844), (1440, 1100)):
                 tab = browser.new_page(
                     viewport={"width": width, "height": height}, device_scale_factor=1.25
                 )
-                shot = os.getenv("CAPTURE") and width > 1000 and "docs/screen.png"
+                shot = os.getenv("CAPTURE") and width > 1000 and "/tmp/madrasa-learn-screen.png"
                 exercise(tab, http.server_port, width, shot)
                 print("passed", width)
                 tab.close()
