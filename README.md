@@ -8,7 +8,13 @@ Tells a tutor team which students to call first, week by week, and why, before t
 
 Built on the Open University Learning Analytics Dataset: 32,593 enrolments, 173,912 assessments and 10.6 million days of clicks. Gradient-boosted trees and a recurrent network that reads the course one week at a time are trained on three terms and tested on the fourth.
 
-![Module BBB on day 56: the students to call first, with the reasons and what happened to them](docs/screen.png)
+[**Open the dashboard**](https://mustafa-elsherif.github.io/madrasa-learn/) · [Evaluation](docs/evaluation.md) · [Model card](docs/model_card.md)
+
+![The dashboard over the Open University campus: module BBB on day 56, the students to call first with the reasons, the spread of risk and the fairness audit](docs/images/dashboard.webp)
+
+*Madrasa* (مدرسة) is Arabic for a school. The dashboard is glass over the university the data comes from: Walton Hall on the Open University's campus in Milton Keynes, sharp in the header and a blur of brick, hedge and sky behind every panel. Headings and figures are set in Crimson Pro, a book face, with Source Sans 3 for the text.
+
+<p align="center"><img src="docs/images/phone.webp" width="300" alt="The dashboard on a phone"></p>
 
 ## Results
 
@@ -69,4 +75,4 @@ See [data](docs/DATA.md), [evaluation](docs/evaluation.md), [fairness](docs/fair
 
 ## Credits
 
-Data: Kuzilek, Hlosta and Zdrahal, Open University Learning Analytics Dataset, Scientific Data (2017), CC BY 4.0, via the data-edu/oulad mirror. Code: MIT, Mustafa ElSherif.
+Data: Kuzilek, Hlosta and Zdrahal, Open University Learning Analytics Dataset, Scientific Data (2017), CC BY 4.0, via the data-edu/oulad mirror. Photograph: Walton Hall, Open University, by mattbuck, CC BY-SA 3.0. Typefaces: Crimson Pro and Source Sans 3, SIL Open Font License. See [CREDITS.md](CREDITS.md). Code: MIT, Mustafa ElSherif.
