@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "madrasa-learn"
-version = "0.1.0"
+version = "0.2.0"
 description = "Early warning for students at risk of failing or withdrawing, checked for fairness and tutor capacity"
 readme = "README.md"
 requires-python = ">=3.11"
