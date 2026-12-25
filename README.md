@@ -20,6 +20,8 @@ Built on the Open University Learning Analytics Dataset: 32,593 enrolments, 173,
 
 On the October 2014 term, which no choice was made on:
 
+![Better than calling whoever has been silent longest. AUC on a term it never saw.](docs/diagrams/results.webp)
+
 | | Day 14 | Day 56 | Day 196 |
 |---|---|---|---|
 | AUC, trees and network | **0.724** | **0.804** | **0.931** |
@@ -56,6 +58,8 @@ pytest
 ```
 
 ## How it works
+
+![How it works. Four terms: 32,593 enrolments. Three to learn from, one to be tested on. What was known: Facts about each student as of the checkpoint day. Two readers: Boosted trees, and a network that reads week by week. Reasons: In words that a tutor would use. Call list: As many as the team can call.](docs/diagrams/how-it-works.webp)
 
 | Step | File |
 |---|---|
